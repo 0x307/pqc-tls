@@ -29,9 +29,9 @@ pure-pqc-mtls = ["rustls-mtls", "dep:pqc-kem", "dep:pqc-sig", "dep:pqc-certs", "
 pure-pq-framed = ["dep:pqc-kem", "dep:pqc-sig", "dep:aes-gcm", "dep:sha3", "dep:rand"]
 
 [dependencies]
-pqc-kem = { version = "0.4.0", path = "../pqc-kem", default-features = false, features = ["std", "ml-kem"], optional = true }
-pqc-sig = { version = "0.6.0", path = "../pqc-sig", default-features = false, features = ["std", "ml-dsa"], optional = true }
-pqc-certs = { version = "0.3.0", path = "../pqc-certs", default-features = false, features = ["std", "ml-dsa", "x509"], optional = true }
+pqc-kem = { version = "0.4.0", default-features = false, features = ["std", "ml-kem"], optional = true }
+pqc-sig = { version = "0.6.0", default-features = false, features = ["std", "ml-dsa"], optional = true }
+pqc-certs = { version = "0.3.0", default-features = false, features = ["std", "ml-dsa", "x509"], optional = true }
 aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"], optional = true }
 sha3 = { version = "0.10", default-features = false, optional = true }
 rand = { version = "0.8", default-features = false, features = ["getrandom"], optional = true }
