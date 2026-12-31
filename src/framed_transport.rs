@@ -1,7 +1,7 @@
 //! Pure Post-Quantum Mutual-Authenticated Framed Record Transport (`pure-pq-framed`).
 //!
 //! Provides a shared, zero-classical-crypto, mutual-authenticated record transport across
-//! `0x307` consumers (`RedQueen`, `axion-slate`, `gntz.ai`):
+//! services:
 //! - **Key Exchange:** dual-ephemeral `ML-KEM-1024` (NIST FIPS 203 Level 5) forward secrecy
 //! - **Mutual Authentication:** `ML-DSA-65` (Suite `0x0001`, [`SecurityProfile::StandardPqc`](pqc_sig::SecurityProfile::StandardPqc))
 //!   or `ML-DSA-87` (Suite `0x0002`, [`SecurityProfile::Cnsa20Strict`](pqc_sig::SecurityProfile::Cnsa20Strict)) verified via
