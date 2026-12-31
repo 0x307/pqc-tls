@@ -3,14 +3,14 @@
 //! Provides a shared, zero-classical-crypto, mutual-authenticated record transport across
 //! `0x307` consumers (`RedQueen`, `axion-slate`, `gntz.ai`):
 //! - **Key Exchange:** dual-ephemeral `ML-KEM-1024` (NIST FIPS 203 Level 5) forward secrecy
-//! - **Mutual Authentication:** `ML-DSA-65` (Suite `0x0001`, [`SecurityProfile::StandardPqc`])
-//!   or `ML-DSA-87` (Suite `0x0002`, [`SecurityProfile::Cnsa20Strict`]) verified via
+//! - **Mutual Authentication:** `ML-DSA-65` (Suite `0x0001`, [`SecurityProfile::StandardPqc`](pqc_sig::SecurityProfile::StandardPqc))
+//!   or `ML-DSA-87` (Suite `0x0002`, [`SecurityProfile::Cnsa20Strict`](pqc_sig::SecurityProfile::Cnsa20Strict)) verified via
 //!   [`pqc_sig::verify_ctx_with_profile`]
 //! - **Transcript & Key Schedule:** length-prefixed domain-separated `SHA3-512` (FIPS 202)
 //! - **Record Protection:** `AES-256-GCM` with monotonic 64-bit sequence nonces and bound AAD
 //! - **Fail-Closed Downgrade Guard:** rejects classical TLS ClientHello, PostgreSQL
 //!   `SSLRequest`, hybrid/unknown suites, plaintext HTTP/pgwire, and `ML-DSA-65` downgrades
-//!   when [`SecurityProfile::Cnsa20Strict`] is active.
+//!   when [`SecurityProfile::Cnsa20Strict`](pqc_sig::SecurityProfile::Cnsa20Strict) is active.
 
 use std::time::Duration;
 
