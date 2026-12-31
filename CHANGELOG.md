@@ -2,6 +2,11 @@
 
 All notable changes to `pqc-tls` are documented in this file in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## [0.2.1] - 2026-12-31
+
+- Added the `pure-pq-framed` feature: a mutually authenticated record transport using ML-KEM-1024, ML-DSA-65 or ML-DSA-87, SHA3-512 and AES-256-GCM. With `SecurityProfile::Cnsa20Strict` it accepts ML-DSA-87 only.
+- The rustls code is now behind the `rustls-mtls` feature, which is on by default. If you set `default-features = false`, add `rustls-mtls` to keep it.
+
 ## [0.2.0] - 2026-12-10
 
 - First release on crates.io.
