@@ -1,11 +1,11 @@
 [package]
 name = "pqc-tls"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.89"
 authors = ["Kenneth Harper"]
 license = "Apache-2.0"
-description = "Strict post-quantum / hybrid TLS 1.3 mTLS client runtime (rustls + aws-lc-rs, X25519MLKEM768 + ML-DSA-65), atomic client-cert hot-reloading, and key-permission policy guards for NATS & service meshes"
+description = "Strict post-quantum / hybrid TLS 1.3 mTLS client runtime (rustls + aws-lc-rs, X25519MLKEM768 + ML-DSA-65), pure-PQ CNSA-2.0 framed record transport (ML-KEM-1024 + ML-DSA-65/87 + AES-256-GCM), atomic client-cert hot-reloading, and key-permission policy guards"
 homepage = "https://0x307.com/crates"
 repository = "https://github.com/0x307/pqc-tls"
 documentation = "https://docs.rs/pqc-tls"
@@ -15,24 +15,36 @@ keywords = ["post-quantum", "tls", "mtls", "rustls", "nats"]
 categories = ["cryptography", "network-programming", "asynchronous"]
 
 [features]
-default = []
-pure-pqc-mtls = ["dep:pqc-kem", "dep:pqc-sig", "dep:pqc-certs", "dep:rand"]
+default = ["rustls-mtls"]
+rustls-mtls = [
+    "dep:rustls",
+    "dep:tokio-rustls",
+    "dep:rustls-pki-types",
+    "dep:x509-cert",
+    "dep:serde",
+    "dep:serde_json",
+    "dep:tracing",
+]
+pure-pqc-mtls = ["rustls-mtls", "dep:pqc-kem", "dep:pqc-sig", "dep:pqc-certs", "dep:rand"]
+pure-pq-framed = ["dep:pqc-kem", "dep:pqc-sig", "dep:aes-gcm", "dep:sha3", "dep:rand"]
 
 [dependencies]
-pqc-kem = { version = "0.4.0", path = "../pqc-kem", default-features = false, features = ["std", "ml-kem"], optional = true }
-pqc-sig = { version = "0.6.0", path = "../pqc-sig", default-features = false, features = ["std", "ml-dsa"], optional = true }
-pqc-certs = { version = "0.3.0", path = "../pqc-certs", default-features = false, features = ["std", "ml-dsa", "x509"], optional = true }
+pqc-kem = { version = "0.4.0", default-features = false, features = ["std", "ml-kem"], optional = true }
+pqc-sig = { version = "0.6.3", default-features = false, features = ["std", "ml-dsa"], optional = true }
+pqc-certs = { version = "0.3.0", default-features = false, features = ["std", "ml-dsa", "x509"], optional = true }
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"], optional = true }
+sha3 = { version = "0.10", default-features = false, optional = true }
 rand = { version = "0.8", default-features = false, features = ["getrandom"], optional = true }
-rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std"] }
-tokio-rustls = { version = "0.26.4", default-features = false }
-rustls-pki-types = { version = "1.14", features = ["std"] }
-x509-cert = { version = "0.2.5", default-features = false, features = ["std"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std"], optional = true }
+tokio-rustls = { version = "0.26.4", default-features = false, optional = true }
+rustls-pki-types = { version = "1.14", features = ["std"], optional = true }
+x509-cert = { version = "0.2.5", default-features = false, features = ["std"], optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
 thiserror = "2"
 zeroize = "1"
 tokio = { version = "1", features = ["net", "io-util", "time"] }
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing = { version = "0.1.44", default-features = false, features = ["std"], optional = true }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1", default-features = false, features = ["std", "fs", "process"] }
