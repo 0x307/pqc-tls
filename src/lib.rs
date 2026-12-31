@@ -36,21 +36,38 @@
 #![cfg_attr(windows, deny(unsafe_code))]
 #![deny(missing_docs)]
 
+#[cfg(feature = "rustls-mtls")]
 mod build;
+#[cfg(feature = "rustls-mtls")]
 mod config;
+#[cfg(feature = "rustls-mtls")]
 mod error;
+#[cfg(feature = "rustls-mtls")]
 mod expiry;
+/// Pure Post-Quantum mutual-authenticated framed record transport (`ML-KEM-1024` +
+/// `ML-DSA-65/87` + `CNSA-2.0-STRICT` `SecurityProfile` + `SHA3-512` + `AES-256-GCM`).
+#[cfg(feature = "pure-pq-framed")]
+pub mod framed_transport;
+#[cfg(feature = "rustls-mtls")]
 mod marker;
+#[cfg(feature = "rustls-mtls")]
 mod pathroot;
+#[cfg(feature = "rustls-mtls")]
 mod perms;
+/// Endpoint policy helpers for NATS and service-mesh URLs.
+#[cfg(feature = "rustls-mtls")]
 pub mod policy;
+/// Shared pure-PQ mutual TLS 1.3 (`rustls` + `ML-KEM-768` + `ML-DSA-65`) provider.
 #[cfg(feature = "pure-pqc-mtls")]
 pub mod pure_pq;
+#[cfg(feature = "rustls-mtls")]
 mod resolver;
+#[cfg(feature = "rustls-mtls")]
 mod secret_file;
-#[cfg(windows)]
+#[cfg(all(windows, feature = "rustls-mtls"))]
 mod winacl;
 
+#[cfg(feature = "rustls-mtls")]
 pub use build::{
     connect_tls, connect_tls_after_info, connect_tls_after_info_for, connect_tls_for,
     crypto_provider, install_default_provider, kx_group_names, negotiated_group_name,
@@ -58,19 +75,29 @@ pub use build::{
     MAX_CHAIN_CERTS, MAX_INFO_LINE, MAX_PEM_FILE_BYTES, ML_DSA_65_OID, SLH_DSA_SHA2_192S_OID,
     SLH_DSA_SHAKE_192S_OID,
 };
+#[cfg(feature = "rustls-mtls")]
 pub use config::{KeyExchange, TlsClientConfig, MAX_PATH_LEN, MAX_SERVER_NAME_LEN};
+#[cfg(feature = "rustls-mtls")]
 pub use error::{EndpointError, TlsError, TlsFile};
+#[cfg(feature = "rustls-mtls")]
 pub use expiry::cert_not_after_unix;
+#[cfg(feature = "rustls-mtls")]
 pub use marker::{check_no_dev_marker, DEV_ONLY_MARKER};
+#[cfg(feature = "rustls-mtls")]
 pub use pathroot::{PathRoot, CANONICAL_PREFIXES};
+#[cfg(feature = "rustls-mtls")]
 pub use perms::{
     check_private_key_permissions, check_private_key_permissions_for, read_private_key_checked,
 };
+#[cfg(feature = "rustls-mtls")]
 pub use policy::{
     check_nats_url, is_loopback_host, server_name_matches_host, NatsTransport, NatsUrlPlan, Profile,
 };
+#[cfg(feature = "rustls-mtls")]
 pub use resolver::ReloadingClientCert;
 
 /// Re-exports for consumers that need the exact rustls / tokio-rustls types of this crate.
+#[cfg(feature = "rustls-mtls")]
 pub use rustls;
+#[cfg(feature = "rustls-mtls")]
 pub use tokio_rustls;
